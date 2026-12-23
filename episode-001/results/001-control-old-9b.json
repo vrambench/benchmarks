@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "started": "2026-12-22T22:12:01+00:00",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_total_mb": 8188,
+  "driver": "595.104.02",
+  "ollama": "0.40.25",
+  "kernel": "7.2.15-76070215-generic",
+  "prompt": "Write a Python function that parses an Nginx access log, counts requests per IP address, and prints the ten most frequent addresses. Then explain how it handles malformed lines.",
+  "max_tokens": 256,
+  "warnings": [],
+  "models": {
+   "qwen3.5:9b-old-build": {
+    "digest": "fccbba3b269134f1af465f2369231756591680a8dfc7d75862176748a73546ee",
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen35",
+    "families": [
+     "qwen35"
+    ],
+    "parameter_size": "9.7B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 262144,
+    "embedding_length": 4096,
+    "runner": "ggml"
+   }
+  }
+ },
+ "results": [
+  {
+   "model": "qwen3.5:9b-old-build",
+   "num_ctx": 4096,
+   "num_gpu": null,
+   "run": 1,
+   "tokens_per_s": 43.66,
+   "ttft_s": 0.126,
+   "ttft_answer_s": 5.233,
+   "output_tokens": 256,
+   "prompt_tokens": 50,
+   "done_reason": "length",
+   "vram_mb": 6460,
+   "vram_idle_mb": 76,
+   "gpu_percent": 100.0,
+   "model_size_mb": 5243,
+   "context_loaded": 4096,
+   "gpu_temp_c": 63,
+   "free_ram_mb": 7358
+  },
+  {
+   "model": "qwen3.5:9b-old-build",
+   "num_ctx": 4096,
+   "num_gpu": null,
+   "run": 2,
+   "tokens_per_s": 43.84,
+   "ttft_s": 0.111,
+   "ttft_answer_s": null,
+   "output_tokens": 256,
+   "prompt_tokens": 50,
+   "done_reason": "length",
+   "vram_mb": 6466,
+   "vram_idle_mb": 76,
+   "gpu_percent": 100.0,
+   "model_size_mb": 5243,
+   "context_loaded": 4096,
+   "gpu_temp_c": 64,
+   "free_ram_mb": 7227
+  },
+  {
+   "model": "qwen3.5:9b-old-build",
+   "num_ctx": 4096,
+   "num_gpu": null,
+   "run": 3,
+   "tokens_per_s": 43.81,
+   "ttft_s": 0.116,
+   "ttft_answer_s": null,
+   "output_tokens": 256,
+   "prompt_tokens": 50,
+   "done_reason": "length",
+   "vram_mb": 6466,
+   "vram_idle_mb": 76,
+   "gpu_percent": 100.0,
+   "model_size_mb": 5243,
+   "context_loaded": 4096,
+   "gpu_temp_c": 65,
+   "free_ram_mb": 7095
+  }
+ ],
+ "errors": []
+}
