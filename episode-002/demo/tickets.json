@@ -1,0 +1,18 @@
+{
+ "bug": {
+  "files": ["loglens/parser.py"],
+  "visible_test": "\n\nclass NotModifiedTest(unittest.TestCase):\n    def test_counts_responses_without_a_body(self):\n        self.assertEqual(len(load()), 8)\n",
+  "text": "Requests answered with 304 are missing from the report. The server writes a dash instead of a number when a response has no body. Count those requests, with size 0. Lines that are not requests must still be skipped."
+ },
+ "feature": {
+  "files": ["loglens/cli.py", "loglens/stats.py"],
+  "visible_test": "\n\nclass StatusOptionTest(unittest.TestCase):\n    def test_filters_by_exact_status(self):\n        out = io.StringIO()\n        with contextlib.redirect_stdout(out):\n            self.assertEqual(cli.main([\"sample.log\", \"--status\", \"404\"]), 0)\n        self.assertIn(\"requests: 1\\n\", out.getvalue())\n",
+  "text": "Add an option --status to the command line. It takes an exact code such as 404, or a class such as 5xx (upper or lower case). Every number in the report must then use only the matching requests. Put the filtering in a new function by_status(entries, status) in stats.py that returns a new list. Any other value, such as 5x or abc, must raise ValueError in by_status, and the command must exit with code 2 and an error message instead of a traceback. Without the option the output must not change."
+ },
+ "refactor": {
+  "files": ["loglens/stats.py"],
+  "visible_test": "\n\nclass OrderTest(unittest.TestCase):\n    def test_largest_keeps_the_original_order(self):\n        entries = load()\n        before = [e[\"time\"] for e in entries]\n        stats.largest(entries)\n        self.assertEqual([e[\"time\"] for e in entries], before)\n",
+  "text": "Calling the functions in stats.py changes the data that is passed to them. No function in stats.py may modify its input in any way. Keep the function names, the arguments and the returned values exactly as they are now."
+ },
+ "feature-tests": {"files": ["loglens/cli.py", "loglens/stats.py"], "hidden": "feature", "visible_test": "\n\nclass StatusOptionTest(unittest.TestCase):\n    def test_filters_by_exact_status(self):\n        out = io.StringIO()\n        with contextlib.redirect_stdout(out):\n            self.assertEqual(cli.main([\"sample.log\", \"--status\", \"404\"]), 0)\n        self.assertIn(\"requests: 1\\n\", out.getvalue())\n\n    def test_class_in_upper_and_lower_case(self):\n        for value in (\"5xx\", \"5XX\"):\n            self.assertEqual([e[\"status\"] for e in stats.by_status(load(), value)], [500])\n\n    def test_rejects_other_values(self):\n        for value in (\"5x\", \"abc\"):\n            with self.assertRaises(ValueError):\n                stats.by_status(load(), value)\n", "text": "Add an option --status to the command line. It takes an exact code such as 404, or a class such as 5xx (upper or lower case). Every number in the report must then use only the matching requests. Put the filtering in a new function by_status(entries, status) in stats.py that returns a new list. Any other value, such as 5x or abc, must raise ValueError in by_status, and the command must exit with code 2 and an error message instead of a traceback. Without the option the output must not change."}
+}
