@@ -1,0 +1,63 @@
+{
+ "neutrino": [
+  {
+   "logs": 0,
+   "server_mb": 3956,
+   "available_mb": 1836
+  }
+ ],
+ "neutrino-1000": [
+  {
+   "logs": 0,
+   "server_mb": 3956,
+   "available_mb": 1953
+  },
+  {
+   "logs": 1,
+   "server_mb": 4679,
+   "available_mb": 1339
+  },
+  {
+   "logs": 2,
+   "server_mb": 5349,
+   "available_mb": 625
+  }
+ ],
+ "gemma-1000": [
+  {
+   "logs": 0,
+   "server_mb": 703,
+   "available_mb": 5581
+  },
+  {
+   "logs": 1,
+   "server_mb": 886,
+   "available_mb": 5355
+  },
+  {
+   "logs": 2,
+   "server_mb": 1512,
+   "available_mb": 4564
+  },
+  {
+   "logs": 3,
+   "server_mb": 2140,
+   "available_mb": 3913
+  },
+  {
+   "logs": 4,
+   "server_mb": 2789,
+   "available_mb": 3267
+  },
+  {
+   "logs": 5,
+   "server_mb": 3410,
+   "available_mb": 2544
+  },
+  {
+   "logs": 6,
+   "server_mb": 4025,
+   "available_mb": 2018
+  }
+ ]
+}

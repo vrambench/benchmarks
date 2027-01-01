@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "engine": "fermion-research 0.3.46",
+  "model": "FermionResearch/Neutrino-2, neutrino-2-server.weights",
+  "server": {
+   "id": "neutrino-2",
+   "object": "model",
+   "owned_by": "fermion-research",
+   "context_window": 131072,
+   "context_length": 131072,
+   "max_model_len": 131072
+  },
+  "note": "--no-spec: sin cabezal",
+  "limit_s": 300,
+  "max_tokens": 7800,
+  "effort": "por defecto (medium)",
+  "speed_prompt": "Write a Python function that parses an Nginx access log, counts requests per IP address, and prints the ten most frequent addresses. Then explain how it handles malformed lines."
+ },
+ "speed": [
+  {
+   "run": 1,
+   "seconds": 4.0,
+   "timed_out": false,
+   "done_reason": "length",
+   "output_tokens": 256,
+   "ttft_s": 0.2,
+   "tokens_per_s": 66.6,
+   "server_stats": {
+    "prompt_tokens": 77,
+    "prefill_new_tokens": 77,
+    "cached_tokens": 0,
+    "cache_source": "cold",
+    "restore_ms": 0.0,
+    "completion_tokens": 256,
+    "prefill_s": 0.164,
+    "spec_active": false,
+    "spec_mode": "off",
+    "decode_tok_s": 66.06,
+    "queue_wait_s": 0.0
+   },
+   "vram_peak_mb": 5680,
+   "ram_available_min_mb": 2261,
+   "disk_read_mb": 1,
+   "thinking_chars": 549,
+   "text": "```python\nimport re\nfrom collections import Counter\n\ndef top_ips_from_nginx_access_log(log_path, n=10):\n    # Nginx access log:\n    # IP - - \"timestamp\" \"GET /path HTTP/1.1\" status bytes \"referer\" \"user-agent\"\n    pattern = re.compile(\n        r'^(?P<ip>\\S+)\\s+-\\s+-\\s+\"(?P<ts>["
+  },
+  {
+   "run": 2,
+   "seconds": 4.0,
+   "timed_out": false,
+   "done_reason": "length",
+   "output_tokens": 256,
+   "ttft_s": 0.18,
+   "tokens_per_s": 66.7,
+   "server_stats": {
+    "prompt_tokens": 77,
+    "prefill_new_tokens": 77,
+    "cached_tokens": 0,
+    "cache_source": "cold",
+    "restore_ms": 0.0,
+    "completion_tokens": 256,
+    "prefill_s": 0.139,
+    "spec_active": false,
+    "spec_mode": "off",
+    "decode_tok_s": 66.18,
+    "queue_wait_s": 0.0
+   },
+   "vram_peak_mb": 5696,
+   "ram_available_min_mb": 2253,
+   "disk_read_mb": 3,
+   "thinking_chars": 581,
+   "text": "```python\nimport re\nfrom collections import Counter\n\nLOG_RE = re.compile(\n    r'^(?P<ip>\\S+)\\s+-\\s+-\\s+-\\s+\\[(?P<ts>[^\\]]+)\\]\\s+'\n    r'(?P<request>\\S+)\\s+(?P<status>\\d{3})\\s+(?P<bytes>\\d+)\\s+"
+  },
+  {
+   "run": 3,
+   "seconds": 4.0,
+   "timed_out": false,
+   "done_reason": "length",
+   "output_tokens": 256,
+   "ttft_s": 0.17,
+   "tokens_per_s": 66.7,
+   "server_stats": {
+    "prompt_tokens": 77,
+    "prefill_new_tokens": 77,
+    "cached_tokens": 0,
+    "cache_source": "cold",
+    "restore_ms": 0.0,
+    "completion_tokens": 256,
+    "prefill_s": 0.139,
+    "spec_active": false,
+    "spec_mode": "off",
+    "decode_tok_s": 66.17,
+    "queue_wait_s": 0.0
+   },
+   "vram_peak_mb": 5714,
+   "ram_available_min_mb": 2256,
+   "disk_read_mb": 0,
+   "thinking_chars": 581,
+   "text": "```python\nimport re\nfrom collections import Counter\n\ndef top_ips_from_nginx_access_log(log_path, n=10):\n    # Nginx access log:\n    # IP - - \"YYYY-MM-DD HH:MM:SS\" \"GET /path HTTP/1.1\" status bytes \"referer\" \"user-agent\"\n    pattern = re.compile(\n        r'^(?P<ip>\\S+)\\s+-\\s+-\\"
+  }
+ ],
+ "results": []
+}
